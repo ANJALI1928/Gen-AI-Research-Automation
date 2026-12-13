@@ -1,0 +1,53 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+env
+env.*
+!env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+token*.json
+client_secret*.json
+service_account*.json
+service-account*.json
+secrets.json
+secrets/
+Inputs/
+.streamlit/secrets.toml
+
+# Local application data
+instance/
+Logs/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.index
+*.faiss
+*.pkl
+*.pickle
+*.joblib
+
+# Python and development artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# Local archives and executables
+*.zip
+chromedriver*
+.DS_Store
+Thumbs.db
