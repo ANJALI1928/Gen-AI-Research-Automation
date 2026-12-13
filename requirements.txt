@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+faiss-cpu>=1.8,<2
+python-dotenv>=1.0,<2
+beautifulsoup4>=4.12,<5
+tiktoken>=0.9,<1
+newspaper3k==0.2.8
+lxml_html_clean>=0.4,<1
+langdetect==1.0.9

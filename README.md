@@ -1,37 +1,32 @@
 # GenAI Research Automation
 
-A research workflow that turns newsletters and online articles into structured material for industry research and trend analysis.
+An article research pipeline for collecting, deduplicating, summarising and classifying content for industry research and trend analysis. The original project included newsletter ingestion and a Flask-based scoring and review interface.
 
-## Project objective
+## Public source
 
-Reduce the manual effort involved in collecting articles, identifying duplicate content, summarising relevant information and organising it for review.
+This repository publishes reusable components adapted from the supplied original implementation. It does not include the original employer-specific application, review rules, prompts, Gmail credentials, databases or historical indexes.
 
-## Workflow
+| Module | Purpose |
+| --- | --- |
+| [Backend/Data_Extraction_url.py](Backend/Data_Extraction_url.py) | Extract article text from supplied HTML with Newspaper3k |
+| [Backend/utils.py](Backend/utils.py) | HTML cleaning, structured JSON parsing and token-window helpers |
+| [Backend/Article_deduplication.py](Backend/Article_deduplication.py) | Weighted article embeddings, FAISS similarity search and 30-day retention |
 
-```mermaid
-flowchart TD
-    A[Newsletters and web articles] --> B[Content extraction]
-    B --> C[Content processing and duplicate detection]
-    C --> D[LLM summarisation and classification]
-    D --> E[Content review and scoring]
-    E --> F[Research outputs]
+The deduplication module preserves the original weighted combination of title, body and summary embeddings and the 0.8 similarity threshold. The public adaptation fixes index IDs after expiry and replaces pickle persistence with JSON metadata.
+
+## Run the offline tests
+
+Python 3.11:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
 
-## Implementation
+Tests use synthetic article text and deterministic injected embeddings. No API keys are required.
 
-- Article collection from email and web sources using Selenium and Newspaper3k.
-- LLM-assisted summarisation and content classification.
-- Similarity-based duplicate detection using vector representations.
-- Flask-based review interface for content scoring and analysis.
+For optional model-based embeddings, install `requirements-embeddings.txt` and configure a local `.env` using `.env.example`. Do not commit actual credentials.
 
-## Technology
+## Scope
 
-Python · Flask · Selenium · Newspaper3k · LLMs · FAISS · SQLAlchemy
-
-## Contribution
-
-Project lead responsible for developing the extraction and classification pipeline and the web-based content review workflow.
-
-## Repository status
-
-This repository currently documents the project. The original implementation was developed in a professional setting and is not included pending clearance for publication. Credentials, email data, internal prompts, databases, logs and generated indexes are not distributed here.
+The original Flask application, email ingestion, classification prompts and internal review workflow are not included in this public subset. Full end-to-end application execution has not been validated. The public code is not a deployed service.
