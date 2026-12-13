@@ -2,6 +2,24 @@
 
 A research pipeline for extracting article content, identifying duplicates, summarising and classifying articles, and reviewing results. Developed originally as a newsletter research platform; this public portfolio adaptation uses generic categories and local storage.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Article text or HTML] --> B[Extraction and cleaning]
+    B --> C[Structured LLM classification]
+    C --> D[SQLite review queue]
+    D --> E[Flask editorial review]
+    B -. standalone module .-> F[Weighted embeddings]
+    F --> G[FAISS similarity search]
+```
+
+## Validation
+
+The [recorded CI run](https://github.com/ANJALI1928/Gen-AI-Research-Automation/actions/runs/49102324727) passed offline regression tests covering article parsing, HTML cleaning, structured JSON, token-window validation, deduplication and expiry, classification, review and CSRF protection.
+
+Deduplication is presently a standalone component. End-to-end classification accuracy, retrieval quality, token consumption and latency have not been measured against a labelled corpus.
+
 ## Run locally
 
 Python 3.11:
