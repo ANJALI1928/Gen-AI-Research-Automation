@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Automation</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><main>
+<header><h1>Research Automation</h1><p>Article classification and editorial review</p></header>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<section><h2>Add article</h2>
+<form method="post" action="{{ url_for('add_article') }}">
+<input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+<label>Title<input name="title" maxlength="500"></label>
+<label>Article text<textarea name="text" rows="6"></textarea></label>
+<label>Or paste authorised article HTML<textarea name="html" rows="3"></textarea></label>
+<button>Process article</button></form></section>
+<section><h2>Review queue</h2>
+{% for article in articles %}
+<article><h3>{{ article.title }}</h3><p>{{ article.summary }}</p>
+<p class="meta">{{ article.category }} · {{ article.status }}</p>
+<form method="post" action="{{ url_for('review', article_id=article.id) }}">
+<input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+<button name="status" value="approved">Approve</button>
+<button name="status" value="rejected">Reject</button></form></article>
+{% else %}<p>No articles yet.</p>{% endfor %}
+</section></main></body></html>

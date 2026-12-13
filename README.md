@@ -1,37 +1,30 @@
 # GenAI Research Automation
 
-A research workflow that turns newsletters and online articles into structured material for industry research and trend analysis.
+A research pipeline for extracting article content, identifying duplicates, summarising and classifying articles, and reviewing results. Developed originally as a newsletter research platform; this public portfolio adaptation uses generic categories and local storage.
 
-## Project objective
+## Run locally
 
-Reduce the manual effort involved in collecting articles, identifying duplicate content, summarising relevant information and organising it for review.
+Python 3.11:
 
-## Workflow
-
-```mermaid
-flowchart TD
-    A[Newsletters and web articles] --> B[Content extraction]
-    B --> C[Content processing and duplicate detection]
-    C --> D[LLM summarisation and classification]
-    D --> E[Content review and scoring]
-    E --> F[Research outputs]
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python app.py
 ```
+
+Open http://127.0.0.1:5000. Set OPENAI_API_KEY in a local .env file before submitting articles. API requests may incur charges. Submit only authorised content.
 
 ## Implementation
 
-- Article collection from email and web sources using Selenium and Newspaper3k.
-- LLM-assisted summarisation and content classification.
-- Similarity-based duplicate detection using vector representations.
-- Flask-based review interface for content scoring and analysis.
+- Backend/Data_Extraction_url.py: HTML parsing with Newspaper3k and a text fallback.
+- Backend/Article_deduplication.py: weighted embeddings, FAISS similarity search and retention; available as a standalone module.
+- Backend/utils.py: HTML cleaning, JSON parsing and token windows.
+- Backend/classification.py and prompts.py: generic structured LLM classification.
+- Backend/database.py: local SQLite review queue.
+- app.py and templates/dashboard.html: Flask interface for article submission and approval or rejection.
 
-## Technology
+Optional embeddings: install requirements-embeddings.txt. The review interface currently does not invoke deduplication automatically. Tests use synthetic content and mocked LLM calls.
 
-Python · Flask · Selenium · Newspaper3k · LLMs · FAISS · SQLAlchemy
+## Publication scope
 
-## Contribution
-
-Project lead responsible for developing the extraction and classification pipeline and the web-based content review workflow.
-
-## Repository status
-
-This repository currently documents the project. The original implementation was developed in a professional setting and is not included pending clearance for publication. Credentials, email data, internal prompts, databases, logs and generated indexes are not distributed here.
+This is a public adaptation, not the full original enterprise application. Original email ingestion, proprietary prompts, reviewer identities, credentials, databases, indexes and schedules are excluded. The local interface is not authenticated and must not be exposed to the public internet. No live external-service integration or production deployment is claimed.
