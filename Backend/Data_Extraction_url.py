@@ -26,4 +26,12 @@ def fetch_article_content(url, html):
     article = Article(url, language=language if language in valid else "en")
     article.set_html(html)
     article.parse()
-    return {"title": article.title, "text": article.text}
+    body_text = article.text.strip()
+    if not body_text:
+        for tag in soup(["script", "style", "nav", "footer", "noscript"]):
+            tag.decompose()
+        root = soup.find("article") or soup.find("main") or soup.body
+        body_text = root.get_text(" ", strip=True) if root else ""
+    if not body_text:
+        raise ValueError("No article text found")
+    return {"title": article.title or title, "text": body_text}

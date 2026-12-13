@@ -1,32 +1,30 @@
 # GenAI Research Automation
 
-An article research pipeline for collecting, deduplicating, summarising and classifying content for industry research and trend analysis. The original project included newsletter ingestion and a Flask-based scoring and review interface.
+A research pipeline for extracting article content, identifying duplicates, summarising and classifying articles, and reviewing results. Developed originally as a newsletter research platform; this public portfolio adaptation uses generic categories and local storage.
 
-## Public source
-
-This repository publishes reusable components adapted from the supplied original implementation. It does not include the original employer-specific application, review rules, prompts, Gmail credentials, databases or historical indexes.
-
-| Module | Purpose |
-| --- | --- |
-| [Backend/Data_Extraction_url.py](Backend/Data_Extraction_url.py) | Extract article text from supplied HTML with Newspaper3k |
-| [Backend/utils.py](Backend/utils.py) | HTML cleaning, structured JSON parsing and token-window helpers |
-| [Backend/Article_deduplication.py](Backend/Article_deduplication.py) | Weighted article embeddings, FAISS similarity search and 30-day retention |
-
-The deduplication module preserves the original weighted combination of title, body and summary embeddings and the 0.8 similarity threshold. The public adaptation fixes index IDs after expiry and replaces pickle persistence with JSON metadata.
-
-## Run the offline tests
+## Run locally
 
 Python 3.11:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python app.py
 ```
 
-Tests use synthetic article text and deterministic injected embeddings. No API keys are required.
+Open http://127.0.0.1:5000. Set OPENAI_API_KEY in a local .env file before submitting articles. API requests may incur charges. Submit only authorised content.
 
-For optional model-based embeddings, install `requirements-embeddings.txt` and configure a local `.env` using `.env.example`. Do not commit actual credentials.
+## Implementation
 
-## Scope
+- Backend/Data_Extraction_url.py: HTML parsing with Newspaper3k and a text fallback.
+- Backend/Article_deduplication.py: weighted embeddings, FAISS similarity search and retention; available as a standalone module.
+- Backend/utils.py: HTML cleaning, JSON parsing and token windows.
+- Backend/classification.py and prompts.py: generic structured LLM classification.
+- Backend/database.py: local SQLite review queue.
+- app.py and templates/dashboard.html: Flask interface for article submission and approval or rejection.
 
-The original Flask application, email ingestion, classification prompts and internal review workflow are not included in this public subset. Full end-to-end application execution has not been validated. The public code is not a deployed service.
+Optional embeddings: install requirements-embeddings.txt. The review interface currently does not invoke deduplication automatically. Tests use synthetic content and mocked LLM calls.
+
+## Publication scope
+
+This is a public adaptation, not the full original enterprise application. Original email ingestion, proprietary prompts, reviewer identities, credentials, databases, indexes and schedules are excluded. The local interface is not authenticated and must not be exposed to the public internet. No live external-service integration or production deployment is claimed.
